@@ -96,6 +96,14 @@ The installer and a portable zip land in `build/out/`.
 
 There is nothing to install to run from source: put `app/` next to a shortcut that starts `powershell.exe -ExecutionPolicy Bypass -File app\NicellShield.ps1` as administrator. `-SelfTest` runs a read-only check and writes a report.
 
+## Uninstall
+
+Settings > Apps > Nicell Shield > Uninstall, or Start menu > Nicell Shield > Uninstall. The uninstaller first switches every protection off and puts your settings back, then removes the app.
+
+## Code signing policy
+
+Releases are not signed yet. An application to the SignPath Foundation's free open-source programme is being made; the [code signing policy](CODE_SIGNING_POLICY.md) says who can approve a release, how release files are built, and what the app sends over the network.
+
 ## Problems
 
 Open an [issue](../../issues). The self-test report contains your network name and the names of nearby devices, so read it before you attach it anywhere public.
