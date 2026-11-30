@@ -84,7 +84,7 @@ On Linux (the same steps run in GitHub Actions, see `.github/workflows/build.yml
 ```sh
 sudo apt-get install -y nsis llvm zip fonts-inter
 python3 -m pip install ziglang pillow
-cd build && ./build.sh
+cd build && sh build.sh
 ```
 
 The installer and a portable zip land in `build/out/`.
