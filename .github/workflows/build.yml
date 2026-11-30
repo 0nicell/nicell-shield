@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis llvm zip fonts-inter
+          python3 -m pip install --break-system-packages ziglang pillow
+      - name: Build launchers, installer and portable zip
+        working-directory: build
+        run: sh build.sh
+      - name: Checksums
+        working-directory: build/out
+        run: sha256sum NicellShield-* | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nicell-shield-unsigned
+          path: |
+            build/out/NicellShield-Setup-*.exe
+            build/out/NicellShield-*-portable.zip
+            build/out/SHA256SUMS.txt
+          if-no-files-found: error
+      - name: Attach the files to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" build/out/NicellShield-Setup-*.exe build/out/NicellShield-*-portable.zip build/out/SHA256SUMS.txt --clobber
