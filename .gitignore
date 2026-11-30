@@ -1,0 +1,11 @@
+build/out/
+build/stage/
+build/art/
+build/*.res
+build/*.ico
+build/out_*.exe
+build/r_*.rc
+build/m_*.manifest
+*.log
+selftest-report*.txt
+dashboard-preview*.png
